@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Pelacak Belajar SNBT</title>
+<meta name="claude:search" content="Pelacak belajar untuk persiapan UTBK-SNBT. Catat sesi belajar per subtes, menit belajar, dan persen benar try out; lihat target mingguan, runtutan hari belajar, grafik tren skor try out, jadwal belajar mingguan dengan pengingat harian, catatan penting per materi yang muncul sebagai pengingat, target kampus dan jurusan, timer belajar yang menyimpan durasi sesi otomatis, jurnal kesalahan try out dengan pola penyebab, cadangan data lewat ekspor dan impor teks, dan hitung mundur ujian. Tampil dengan kartu kaca bernuansa ungu dan merah muda, dengan menu tab di bagian bawah.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F6F8FC;--grid:#DDE5F3;--card:#FFFFFF;--ink:#14213D;--soft:#5B6784;--blue:#2B4BC4;--blue-bg:#E4EAFB;--mark:#FFD84D;--ok:#23825F;--line:#C9D3E8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0F1626;--grid:#1A2540;--card:#16203A;--ink:#E8EDF9;--soft:#9AA7C7;--blue:#8CA4FF;--blue-bg:#1F2D5A;--mark:#E8C33A;--ok:#4FC79B;--line:#2A3858;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0F1626;--grid:#1A2540;--card:#16203A;--ink:#E8EDF9;--soft:#9AA7C7;--blue:#8CA4FF;--blue-bg:#1F2D5A;--mark:#E8C33A;--ok:#4FC79B;--line:#2A3858;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 "Public Sans",system-ui,sans-serif;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.1}
+h1{font-size:clamp(34px,7vw,56px);font-weight:800;letter-spacing:-.02em}
+h1 span{background:linear-gradient(transparent 58%,var(--mark) 58%);padding:0 4px}
+h2{font-size:22px;font-weight:700;margin-bottom:12px}
+.top{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:flex-end;margin-bottom:26px}
+.sub{color:var(--soft);margin:8px 0 0;max-width:46ch}
+.count{background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:12px 16px;min-width:210px;box-shadow:4px 4px 0 var(--blue)}
+.count b{font:800 40px/1 "Bricolage Grotesque",sans-serif;display:block}
+.count small{color:var(--soft)}
+.count input{margin-top:8px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:6px;padding:18px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--card);border:1.5px solid var(--line);border-radius:6px;padding:14px}
+.stat b{font:700 30px/1.1 "Bricolage Grotesque",sans-serif;display:block}
+.stat span{color:var(--soft);font-size:14px}
+.bar{height:10px;background:var(--blue-bg);border-radius:2px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--blue)}
+.bar i.ok{background:var(--ok)}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:4px;padding:9px 10px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:12px}
+button{font:600 15px "Public Sans",sans-serif;cursor:pointer;border-radius:4px;padding:10px 16px;border:2px solid var(--ink);background:var(--blue);color:#fff}
+:root[data-theme="dark"] button.main,@media (prefers-color-scheme:dark){}
+button.ghost{background:transparent;color:var(--soft);border:1.5px solid var(--line);padding:5px 10px;font-size:13px}
+.week{display:flex;gap:8px;align-items:flex-end;height:140px}
+.week div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;color:var(--soft)}
+.week i{width:100%;background:var(--blue);border-radius:3px 3px 0 0;min-height:3px;display:block}
+.week i.t{background:var(--mark)}
+.subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.sc{border:1.5px solid var(--line);border-radius:6px;padding:14px;background:var(--card)}
+.sc h3{font-size:17px;margin-bottom:6px}
+.sc p{margin:2px 0;font-size:14px;color:var(--soft)}
+.sc p b{color:var(--ink)}
+.log{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.log:first-child{border-top:0}
+.log small{color:var(--soft)}
+.empty{color:var(--soft);margin:0}
+.tag{display:inline-block;background:var(--blue-bg);color:var(--blue);font-weight:600;font-size:13px;border-radius:3px;padding:1px 7px;margin-right:6px}
+.err{color:#C0392B;font-size:14px;min-height:20px;margin:6px 0 0}
+.remind{background:var(--mark);color:#14213D;border:2px solid var(--ink);border-radius:6px;padding:12px 16px;margin-bottom:18px;font-weight:600}
+.remind.done{background:var(--blue-bg);color:var(--ink)}
+.plan{display:grid;grid-template-columns:76px 1fr 120px;gap:8px;align-items:center;margin-bottom:8px}
+.plan.now b{background:var(--mark);color:#14213D;padding:2px 6px;border-radius:3px;justify-self:start}
+.trend svg{width:100%;height:auto;display:block;margin-bottom:8px}
+.remind.note{background:var(--card);color:var(--ink);font-weight:600;border-style:dashed}
+.nt{white-space:pre-wrap;margin-top:4px;font-weight:400}
+[hidden]{display:none!important}
+.cz{display:grid;grid-template-columns:130px 1fr 28px;gap:8px;align-items:center;font-size:14px;margin-bottom:6px}
+.bk{font:12px/1.4 ui-monospace,Menlo,monospace;min-height:110px}
+.clock{font:800 clamp(44px,12vw,72px)/1 "Bricolage Grotesque",sans-serif;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.tm-top{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;margin-bottom:6px}
+.tm-form{flex:1;min-width:220px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.ghost.big{padding:10px 16px;font-size:15px;color:var(--ink);border-color:var(--ink)}
+.timer.run{border-color:var(--blue);box-shadow:4px 4px 0 var(--blue)}
+@media (max-width:520px){.plan{grid-template-columns:60px 1fr 104px}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button:not(.ghost){color:#0F1626}}
+:root[data-theme="dark"] button:not(.ghost){color:#0F1626}
+@media (prefers-reduced-motion:no-preference){.bar i,.week i{transition:height .3s,width .3s}}
+/* tampilan kaca pastel */
+:root{--g1:#E8E2FB;--g2:#F7DDF0;--g3:#FFE4E1;--card:rgba(255,255,255,.62);--solid:#fff;--field:rgba(255,255,255,.78);--navbg:rgba(255,255,255,.74);--ink:#2A1650;--soft:#6B5A8E;--blue:#E0136B;--blue-bg:rgba(224,19,107,.12);--mark:#FFC857;--ok:#16A36A;--line:rgba(110,70,170,.2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g1:#1B1236;--g2:#2A1650;--g3:#3B1B52;--card:rgba(255,255,255,.08);--solid:#2A1650;--field:rgba(255,255,255,.08);--navbg:rgba(38,20,76,.8);--ink:#F3ECFF;--soft:#B9A8DD;--blue:#FF6FA8;--blue-bg:rgba(255,111,168,.18);--mark:#E8C33A;--ok:#4FC79B;--line:rgba(255,255,255,.14)}}
+:root[data-theme="dark"]{--g1:#1B1236;--g2:#2A1650;--g3:#3B1B52;--card:rgba(255,255,255,.08);--solid:#2A1650;--field:rgba(255,255,255,.08);--navbg:rgba(38,20,76,.8);--ink:#F3ECFF;--soft:#B9A8DD;--blue:#FF6FA8;--blue-bg:rgba(255,111,168,.18);--mark:#E8C33A;--ok:#4FC79B;--line:rgba(255,255,255,.14)}
+body{font-family:Inter,"Public Sans",system-ui,sans-serif;background:linear-gradient(160deg,var(--g1),var(--g2) 55%,var(--g3)) fixed}
+.wrap{padding-bottom:130px}
+h1,h2,h3,.clock,.stat b,.count b{font-family:"Space Grotesk",system-ui,sans-serif}
+h1 span{background:none;color:var(--blue);padding:0}
+.card,.stat,.sc,.count{background:var(--card);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.55);border-radius:28px;box-shadow:0 8px 30px rgba(120,60,180,.14)}
+:root[data-theme="dark"] .card,:root[data-theme="dark"] .stat,:root[data-theme="dark"] .sc,:root[data-theme="dark"] .count{border-color:rgba(255,255,255,.12)}
+.card{padding:22px}
+.count b,.stat b,.clock{color:var(--blue)}
+.remind{background:linear-gradient(135deg,#F2762E,#C4470C);color:#fff;border:0;border-radius:28px;padding:18px 22px;box-shadow:0 8px 24px rgba(196,71,12,.3)}
+.remind.done{background:linear-gradient(135deg,#7C5CD6,#4B3A9C);color:#fff}
+.remind.note{background:var(--card);color:var(--ink);border:1px dashed var(--line);box-shadow:none}
+input,select,textarea{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:11px 12px}
+select option{background:var(--solid);color:var(--ink)}
+button:not(.ghost){background:linear-gradient(135deg,#FF4D94,#E0136B);border:0;border-radius:999px;padding:12px 22px;color:#fff;box-shadow:0 6px 16px rgba(224,19,107,.3)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button:not(.ghost){color:#fff}}
+:root[data-theme="dark"] button:not(.ghost){color:#fff}
+.ghost{border-radius:999px;background:var(--field);color:var(--soft);border:1px solid var(--line)}
+.ghost.big{color:var(--ink);border-color:var(--line)}
+.tag{border-radius:999px;padding:2px 10px}
+.bar{height:12px;border-radius:999px}
+.bar i{border-radius:999px;background:linear-gradient(90deg,#FF4D94,#FF7A59)}
+.bar i.ok{background:linear-gradient(90deg,#22C58B,#16A36A)}
+.week i{border-radius:8px 8px 0 0;background:linear-gradient(180deg,#FF4D94,#B04BE0)}
+.week i.t{background:linear-gradient(180deg,#FFC857,#FF7A59)}
+.timer.run{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-bg),0 8px 30px rgba(224,19,107,.25)}
+.off{display:none!important}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(560px,calc(100% - 28px));display:flex;gap:4px;padding:8px;border-radius:999px;background:var(--navbg);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.55);box-shadow:0 10px 34px rgba(90,40,160,.28);z-index:20}
+.nav button.ghost{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;font-size:12px;font-weight:600;background:transparent;border:0;color:var(--soft)}
+.nav button.ghost span{font-size:20px;line-height:1}
+.nav button.ghost.on{background:var(--field);color:var(--blue);box-shadow:0 2px 10px rgba(120,60,180,.18)}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#E0136B">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Pelacak <span>SNBT</span></h1>
+      <p class="sub">Catat setiap sesi belajar, lihat subtes mana yang belum tersentuh, dan jaga ritme mingguanmu.</p>
+    </div>
+    <div class="count">
+      <b id="days">–</b>
+      <small id="daysLabel">hari menuju ujian</small>
+      <label for="exam" style="margin-top:8px">Tanggal ujian</label>
+      <input type="date" id="exam">
+    </div>
+  </div>
+
+  <div class="remind" id="remind" role="status"></div>
+  <div class="remind note" id="remNote" hidden></div>
+
+  <div class="card timer" id="tmCard">
+    <h2>Timer belajar</h2>
+    <div class="tm-top">
+      <div class="clock" id="tmClock">00:00:00</div>
+      <div class="tm-form">
+        <label for="tmSub">Subtes</label>
+        <select id="tmSub"></select>
+        <label for="tmNote" style="margin-top:8px">Materi yang dipelajari (opsional)</label>
+        <input id="tmNote" maxlength="140" placeholder="Contoh: parabola">
+      </div>
+    </div>
+    <p class="err" id="tmMsg" role="status"></p>
+    <div class="btns">
+      <button id="tmStart">Mulai belajar</button>
+      <button id="tmPause" class="ghost big" hidden>Jeda</button>
+      <button id="tmStop" hidden>Selesai dan simpan</button>
+      <button id="tmDrop" class="ghost" hidden>Buang</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Target kampus dan jurusan</h2>
+    <p class="sub" style="margin:0 0 12px;max-width:none">Tulis kampus dan jurusan yang kamu incar. Kalau kamu isi target persen benar, angkanya dibandingkan dengan rata-rata try out kamu.</p>
+    <div class="row">
+      <div><label for="gUniv">Universitas</label><input id="gUniv" maxlength="80" placeholder="Nama universitas"></div>
+      <div><label for="gProdi">Jurusan atau prodi</label><input id="gProdi" maxlength="80" placeholder="Nama jurusan"></div>
+      <div><label for="gScore">Target persen benar (opsional)</label><input type="number" id="gScore" min="1" max="100" placeholder="1–100"></div>
+    </div>
+    <label for="gNote">Catatan (opsional)</label>
+    <input id="gNote" maxlength="140" placeholder="Contoh: jalur, biaya, atau syarat khusus">
+    <p class="err" id="gErr" role="alert"></p>
+    <button id="gAdd">Simpan target</button>
+    <div id="gList" style="margin-top:16px"></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="sWeek">0</b><span>jam belajar 7 hari terakhir</span>
+      <div class="bar"><i id="sBar" style="width:0%"></i></div></div>
+    <div class="stat"><b id="sStreak">0</b><span>hari beruntun belajar</span></div>
+    <div class="stat"><b id="sSess">0</b><span>total sesi tercatat</span></div>
+    <div class="stat"><label for="target" style="margin:0 0 6px">Target mingguan (jam)</label><input type="number" id="target" min="1" max="100" value="10"></div>
+  </div>
+
+  <div class="card">
+    <h2>Catat sesi belajar</h2>
+    <div class="row">
+      <div><label for="fDate">Tanggal</label><input type="date" id="fDate"></div>
+      <div><label for="fSub">Subtes</label><select id="fSub"></select></div>
+      <div><label for="fMin">Lama belajar (menit)</label><input type="number" id="fMin" min="1" max="720" placeholder="90"></div>
+      <div><label for="fScore">Persen benar try out (opsional)</label><input type="number" id="fScore" min="0" max="100" placeholder="0–100"></div>
+    </div>
+    <label for="fNote">Catatan materi</label>
+    <input id="fNote" placeholder="Contoh: fungsi kuadrat dan grafik parabola" maxlength="140">
+    <p class="err" id="err" role="alert"></p>
+    <button id="add">Simpan sesi</button>
+  </div>
+
+  <div class="card">
+    <h2>7 hari terakhir</h2>
+    <div class="week" id="week"></div>
+  </div>
+
+  <div class="card">
+    <h2>Catat skor try out</h2>
+    <div class="row">
+      <div><label for="sDate">Tanggal</label><input type="date" id="sDate"></div>
+      <div><label for="sSub">Subtes</label><select id="sSub"></select></div>
+      <div><label for="sScore">Persen benar</label><input type="number" id="sScore" min="0" max="100" placeholder="0–100"></div>
+    </div>
+    <label for="sNote">Nama try out (opsional)</label>
+    <input id="sNote" maxlength="100" placeholder="Contoh: Tryout-3">
+    <p class="err" id="sErr" role="alert"></p>
+    <button id="sAdd">Simpan skor</button>
+  </div>
+
+  <div class="card trend">
+    <h2>Tren skor try out</h2>
+    <label for="tSub">Subtes</label>
+    <select id="tSub" style="max-width:340px;margin-bottom:12px"></select>
+    <div id="trend"></div>
+  </div>
+
+  <div class="card">
+    <h2>Jadwal belajar mingguan</h2>
+    <p class="sub" style="margin:0 0 12px">Pilih subtes dan jam untuk tiap hari. Pengingat hari ini tampil di bagian atas halaman setiap kamu membuka pelacak ini.</p>
+    <div id="plan"></div>
+  </div>
+
+  <div class="card">
+    <h2>Catatan penting per materi</h2>
+    <p class="sub" style="margin:0 0 12px">Tulis hal yang gampang lupa: rumus, kesalahan yang sering terulang, atau trik soal. Catatan dari subtes yang dijadwalkan hari ini muncul sebagai pengingat di bagian atas.</p>
+    <div class="row">
+      <div><label for="nSub">Subtes</label><select id="nSub"></select></div>
+      <div><label for="nTopic">Materi</label><input id="nTopic" placeholder="Contoh: Parabola" maxlength="60"></div>
+    </div>
+    <label for="nText">Catatan</label>
+    <textarea id="nText" rows="3" maxlength="400" placeholder="Contoh: puncak parabola di x = -b/2a, dan c adalah titik potong sumbu y"></textarea>
+    <p class="err" id="nErr" role="alert"></p>
+    <button id="nAdd">Simpan catatan</button>
+    <div style="margin-top:18px"><label for="nFilter">Tampilkan catatan subtes</label><select id="nFilter" style="max-width:340px;margin-bottom:8px"></select></div>
+    <div id="notes"></div>
+  </div>
+
+  <div class="card">
+    <h2>Jurnal kesalahan try out</h2>
+    <p class="sub" style="margin:0 0 12px;max-width:none">Catat soal yang salah beserta penyebabnya. Setelah beberapa try out, pola kesalahanmu akan kelihatan.</p>
+    <div class="row">
+      <div><label for="eDate">Tanggal</label><input type="date" id="eDate"></div>
+      <div><label for="eSub">Subtes</label><select id="eSub"></select></div>
+      <div><label for="eTopic">Materi</label><input id="eTopic" maxlength="60" placeholder="Contoh: Parabola"></div>
+      <div><label for="eCause">Penyebab</label><select id="eCause"></select></div>
+    </div>
+    <label for="eNote">Catatan (opsional)</label>
+    <input id="eNote" maxlength="140" placeholder="Contoh: lupa rumus puncak parabola">
+    <p class="err" id="eErr" role="alert"></p>
+    <button id="eAdd">Simpan kesalahan</button>
+    <div id="eStat" style="margin-top:18px"></div>
+    <div id="eList"></div>
+  </div>
+
+  <h2>Progres per subtes</h2>
+  <div class="subs" id="subs" style="margin-bottom:18px"></div>
+
+  <div class="card">
+    <h2>Riwayat sesi</h2>
+    <div id="hist"></div>
+  </div>
+
+  <div class="card">
+    <h2>Cadangan data</h2>
+    <p class="sub" style="margin:0 0 12px;max-width:none">Data hanya tersimpan di browser ini. Tekan Ekspor, salin teks yang muncul, lalu simpan di tempat aman seperti catatan HP atau email ke dirimu sendiri. Untuk memulihkan, tempel teksnya di kotak ini lalu tekan Impor.</p>
+    <textarea id="bk" class="bk" rows="5" aria-label="Teks cadangan data" placeholder="Teks cadangan muncul di sini"></textarea>
+    <p class="err" id="bErr" role="status"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button id="bExp">Ekspor</button><button id="bImp">Impor</button></div>
+  </div>
+</div>
+
+<script>
+var SUBS=["Penalaran Umum","Pengetahuan dan Pemahaman Umum","Pemahaman Bacaan dan Menulis","Pengetahuan Kuantitatif","Literasi Bahasa Indonesia","Literasi Bahasa Inggris","Penalaran Matematika"];
+var KEY="snbt-tracker-v1";
+var S={logs:[],target:10,exam:"",plan:{},notes:[],errs:[],goals:[]};
+function load(){try{var r=localStorage.getItem(KEY);if(r){var d=JSON.parse(r);if(d&&d.logs){S=d;if(!S.plan)S.plan={};if(!S.notes)S.notes=[];if(!S.errs)S.errs=[];if(!S.goals)S.goals=[];}}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function $(i){return document.getElementById(i);}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function iso(d){var m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(x<10?"0":"")+x;}
+function addDays(d,n){var c=new Date(d);c.setDate(c.getDate()+n);return c;}
+function fmtDate(s){var p=s.split("-");var b=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];return +p[2]+" "+b[+p[1]-1]+" "+p[0];}
+function hrs(m){return (m/60).toFixed(m%60===0?0:1);}
+
+function render(){
+  var today=new Date(),ts=iso(today);
+  // hitung mundur
+  if(S.exam){var diff=Math.ceil((new Date(S.exam+"T00:00:00")-new Date(ts+"T00:00:00"))/864e5);
+    $("days").textContent=diff>=0?diff:0;$("daysLabel").textContent=diff>=0?"hari menuju ujian":"ujian sudah lewat";}
+  else{$("days").textContent="–";$("daysLabel").textContent="isi tanggal ujian di bawah";}
+  // 7 hari
+  var byDay={},i;S.logs.forEach(function(l){byDay[l.date]=(byDay[l.date]||0)+l.min;});
+  var days=[],tot=0,mx=30;
+  for(i=6;i>=0;i--){var d=addDays(today,-i),k=iso(d);days.push({k:k,d:d,m:byDay[k]||0});tot+=byDay[k]||0;if((byDay[k]||0)>mx)mx=byDay[k];}
+  var nm=["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
+  $("week").innerHTML=days.map(function(x){return '<div title="'+fmtDate(x.k)+': '+x.m+' menit"><span>'+(x.m?hrs(x.m):"")+'</span><i class="'+(x.k===ts?"t":"")+'" style="height:'+Math.round(x.m/mx*100)+'%"></i><span>'+nm[x.d.getDay()]+'</span></div>';}).join("");
+  $("sWeek").textContent=hrs(tot);
+  var pct=Math.min(100,Math.round(tot/60/S.target*100));
+  $("sBar").style.width=pct+"%";$("sBar").className=pct>=100?"ok":"";
+  // streak
+  var st=0,c=new Date(today);if(!byDay[iso(c)])c=addDays(c,-1);
+  while(byDay[iso(c)]){st++;c=addDays(c,-1);}
+  $("sStreak").textContent=st;$("sSess").textContent=S.logs.filter(function(l){return l.min>0;}).length;
+  renderRemind(ts);renderTrend();renderNoteRemind();renderGoals();
+  // per subtes
+  var grand=S.logs.reduce(function(a,l){return a+l.min;},0)||1;
+  $("subs").innerHTML=SUBS.map(function(n){
+    var ls=S.logs.filter(function(l){return l.sub===n;}),m=ls.reduce(function(a,l){return a+l.min;},0);
+    var sc=ls.filter(function(l){return l.score!==null&&l.score!==undefined;}).sort(function(a,b){return a.date<b.date?-1:1;});
+    var avg=sc.length?Math.round(sc.reduce(function(a,l){return a+l.score;},0)/sc.length):null;
+    var last=sc.length?sc[sc.length-1].score:null;
+    var trend="";if(sc.length>1){var df=last-sc[sc.length-2].score;trend=df>0?" (naik "+df+")":df<0?" (turun "+(-df)+")":" (tetap)";}
+    return '<div class="sc"><h3>'+n+'</h3><p><b>'+hrs(m)+' jam</b> dari '+ls.length+' sesi</p><p>Rata-rata benar: <b>'+(avg===null?"belum ada":avg+"%")+'</b></p><p>Terakhir: <b>'+(last===null?"belum ada":last+"%")+'</b>'+trend+'</p><div class="bar"><i style="width:'+Math.round(m/grand*100)+'%"></i></div></div>';
+  }).join("");
+  // riwayat
+  var h=S.logs.slice().sort(function(a,b){return a.date===b.date?b.id-a.id:(a.date<b.date?1:-1);}).slice(0,30);
+  $("hist").innerHTML=h.length?h.map(function(l){return '<div class="log"><div><span class="tag">'+(l.min?l.min+' mnt':'Try out')+'</span><b>'+l.sub+'</b>'+(l.score!==null&&l.score!==undefined?' · '+l.score+'% benar':'')+'<br><small>'+fmtDate(l.date)+(l.note?' · '+esc(l.note):'')+'</small></div><button class="ghost" data-id="'+l.id+'" aria-label="Hapus sesi">Hapus</button></div>';}).join(""):'<p class="empty">Belum ada sesi. Isi formulir di atas untuk mencatat sesi pertamamu.</p>';
+}
+
+var DAYS=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+function renderRemind(ts){
+  var p=S.plan[new Date().getDay()],el=$("remind");
+  if(!p||!p.sub){el.className="remind";el.textContent="Hari ini belum ada jadwal belajar. Atur di bagian Jadwal belajar mingguan.";return;}
+  var done=S.logs.some(function(l){return l.date===ts&&l.sub===p.sub;});
+  el.className="remind"+(done?" done":"");
+  el.textContent=done?"Jadwal hari ini selesai: "+p.sub+" sudah tercatat.":"Jadwal hari ini"+(p.time?" pukul "+p.time:"")+": "+p.sub+". Belum tercatat.";
+}
+function buildPlan(){
+  var o=[1,2,3,4,5,6,0],now=new Date().getDay();
+  $("plan").innerHTML=o.map(function(k){var p=S.plan[k]||{};return '<div class="plan'+(k===now?' now':'')+'"><b>'+DAYS[k]+'</b><select data-d="'+k+'" data-f="sub" aria-label="Subtes hari '+DAYS[k]+'"><option value="">Libur</option>'+SUBS.map(function(n){return '<option'+(p.sub===n?' selected':'')+'>'+n+'</option>';}).join("")+'</select><input type="time" data-d="'+k+'" data-f="time" value="'+(p.time||"")+'" aria-label="Jam hari '+DAYS[k]+'"></div>';}).join("");
+}
+$("plan").onchange=function(e){var t=e.target,k=t.getAttribute("data-d");if(k===null)return;if(!S.plan[k])S.plan[k]={};S.plan[k][t.getAttribute("data-f")]=t.value;save();render();};
+var remI=Math.floor(Date.now()/864e5);
+function renderNoteRemind(){
+  var el=$("remNote");if(!S.notes.length){el.hidden=true;return;}
+  var p=S.plan[new Date().getDay()],pool=p&&p.sub?S.notes.filter(function(x){return x.sub===p.sub;}):[];
+  if(!pool.length)pool=S.notes;
+  var x=pool[remI%pool.length];
+  el.hidden=false;
+  el.innerHTML='Ingat: '+esc(x.topic)+' <small style="font-weight:400">('+x.sub+')</small><div class="nt">'+esc(x.text)+'</div>'+(pool.length>1?'<button class="ghost" id="remNext" style="margin-top:8px">Catatan lain</button>':'');
+}
+$("remNote").onclick=function(e){if(e.target.id==="remNext"){remI++;renderNoteRemind();}};
+function renderNotes(){
+  var f=$("nFilter").value,ls=S.notes.filter(function(x){return f==="all"||x.sub===f;}).sort(function(a,b){var s=SUBS.indexOf(a.sub)-SUBS.indexOf(b.sub);if(s)return s;var ta=a.topic.toLowerCase(),tb=b.topic.toLowerCase();if(ta!==tb)return ta<tb?-1:1;return b.id-a.id;});
+  $("notes").innerHTML=ls.length?ls.map(function(x){return '<div class="log"><div><span class="tag">'+esc(x.topic)+'</span><small>'+x.sub+' · '+fmtDate(x.date)+'</small><div class="nt">'+esc(x.text)+'</div></div><button class="ghost" data-nid="'+x.id+'" aria-label="Hapus catatan">Hapus</button></div>';}).join(""):'<p class="empty">Belum ada catatan. Tulis catatan pertamamu di atas, lalu tambah setiap hari.</p>';
+}
+$("nAdd").onclick=function(){
+  var t=$("nTopic").value.trim(),x=$("nText").value.trim();
+  if(!t){$("nErr").textContent="Isi nama materinya.";return;}
+  if(!x){$("nErr").textContent="Isi catatannya.";return;}
+  $("nErr").textContent="";
+  S.notes.push({id:Date.now(),date:iso(new Date()),sub:$("nSub").value,topic:t,text:x});
+  save();$("nText").value="";renderNoteRemind();renderNotes();
+};
+$("notes").onclick=function(e){var id=e.target.getAttribute&&e.target.getAttribute("data-nid");if(!id)return;S.notes=S.notes.filter(function(x){return String(x.id)!==id;});save();renderNoteRemind();renderNotes();};
+$("nFilter").onchange=renderNotes;
+var CAUSES=["Salah konsep","Salah hitung","Kehabisan waktu","Salah baca soal","Menebak"];
+function renderErrs(){
+  var c={},t={},mx=1;
+  S.errs.forEach(function(x){c[x.cause]=(c[x.cause]||0)+1;var k=x.topic.toLowerCase();if(!t[k])t[k]={n:0,name:x.topic};t[k].n++;});
+  CAUSES.forEach(function(k){if((c[k]||0)>mx)mx=c[k];});
+  var tops=Object.keys(t).map(function(k){return t[k];}).sort(function(a,b){return b.n-a.n;}).slice(0,3);
+  $("eStat").innerHTML=S.errs.length?'<h3 style="margin-bottom:8px">Pola kesalahan ('+S.errs.length+' soal)</h3>'+CAUSES.map(function(k){return '<div class="cz"><span>'+k+'</span><div class="bar" style="margin:0"><i style="width:'+Math.round((c[k]||0)/mx*100)+'%"></i></div><b>'+(c[k]||0)+'</b></div>';}).join("")+'<p class="empty" style="margin-top:8px">Materi paling sering salah: <b style="color:var(--ink)">'+tops.map(function(x){return esc(x.name)+' ('+x.n+')';}).join(", ")+'</b></p>':'';
+  var ls=S.errs.slice().sort(function(a,b){return a.date===b.date?b.id-a.id:(a.date<b.date?1:-1);}).slice(0,20);
+  $("eList").innerHTML=ls.length?'<div style="margin-top:14px">'+ls.map(function(x){return '<div class="log"><div><span class="tag">'+x.cause+'</span><b>'+esc(x.topic)+'</b><br><small>'+x.sub+' · '+fmtDate(x.date)+(x.note?' · '+esc(x.note):'')+'</small></div><button class="ghost" data-eid="'+x.id+'" aria-label="Hapus kesalahan">Hapus</button></div>';}).join("")+'</div>':'<p class="empty" style="margin-top:12px">Belum ada kesalahan tercatat. Setelah try out, catat soal yang salah di atas.</p>';
+}
+$("eAdd").onclick=function(){
+  var d=$("eDate").value,t=$("eTopic").value.trim();
+  if(!d){$("eErr").textContent="Pilih tanggal try out.";return;}
+  if(!t){$("eErr").textContent="Isi nama materinya.";return;}
+  $("eErr").textContent="";
+  S.errs.push({id:Date.now(),date:d,sub:$("eSub").value,topic:t,cause:$("eCause").value,note:$("eNote").value.trim()});
+  save();$("eNote").value="";renderErrs();
+};
+$("eList").onclick=function(e){var id=e.target.getAttribute&&e.target.getAttribute("data-eid");if(!id)return;S.errs=S.errs.filter(function(x){return String(x.id)!==id;});save();renderErrs();};
+$("bExp").onclick=function(){var t=$("bk");t.value=JSON.stringify(S);t.focus();t.select();$("bErr").style.color="var(--soft)";$("bErr").textContent="Teks cadangan siap. Salin semua isinya dan simpan di tempat aman.";};
+function fmtClock(ms){var s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;function p(n){return n<10?"0"+n:""+n;}return p(h)+":"+p(m)+":"+p(x);}
+function tmElapsed(){var t=S.timer;if(!t)return 0;return t.acc+(t.start?Date.now()-t.start:0);}
+function renderTimer(){
+  var t=S.timer,run=!!(t&&t.start);
+  $("tmClock").textContent=fmtClock(tmElapsed());
+  $("tmCard").className="card timer"+(run?" run":"");
+  $("tmStart").hidden=!!t;$("tmPause").hidden=!t;$("tmStop").hidden=!t;$("tmDrop").hidden=!t;
+  $("tmPause").textContent=run?"Jeda":"Lanjut";
+  $("tmSub").disabled=!!t;
+  if(t){$("tmSub").value=t.sub;if(!$("tmNote").value)$("tmNote").value=t.note||"";}
+}
+setInterval(function(){if(S.timer&&S.timer.start)$("tmClock").textContent=fmtClock(tmElapsed());},1000);
+$("tmStart").onclick=function(){S.timer={sub:$("tmSub").value,note:$("tmNote").value.trim(),date:iso(new Date()),acc:0,start:Date.now()};$("tmMsg").textContent="";save();renderTimer();};
+$("tmPause").onclick=function(){var t=S.timer;if(!t)return;if(t.start){t.acc+=Date.now()-t.start;t.start=null;}else{t.start=Date.now();}save();renderTimer();};
+$("tmStop").onclick=function(){
+  var t=S.timer;if(!t)return;
+  var m=Math.round(tmElapsed()/60000),n=$("tmNote").value.trim()||t.note||"";
+  S.timer=null;
+  if(m<1){$("tmMsg").style.color="var(--soft)";$("tmMsg").textContent="Sesi kurang dari 1 menit, jadi tidak disimpan.";}
+  else{S.logs.push({id:Date.now(),date:t.date,sub:t.sub,min:m,score:null,note:n});$("tmMsg").style.color="var(--ok)";$("tmMsg").textContent="Tersimpan: "+m+" menit ("+hrs(m)+" jam) untuk "+t.sub+".";}
+  $("tmNote").value="";save();renderTimer();render();
+};
+$("tmDrop").onclick=function(){S.timer=null;$("tmNote").value="";$("tmMsg").style.color="var(--soft)";$("tmMsg").textContent="Timer dibuang, sesi tidak disimpan.";save();renderTimer();};
+function renderGoals(){
+  var sc=S.logs.filter(function(l){return l.score!==null&&l.score!==undefined;}),avg=sc.length?Math.round(sc.reduce(function(a,l){return a+l.score;},0)/sc.length):null;
+  $("gList").innerHTML=S.goals.length?S.goals.map(function(g,i){
+    var cmp="";
+    if(g.score){cmp=avg===null?"Belum ada skor try out untuk dibandingkan.":(avg>=g.score?"Rata-rata try out kamu "+avg+"%, sudah mencapai target "+g.score+"%.":"Rata-rata try out kamu "+avg+"%, kurang "+(g.score-avg)+" poin dari target "+g.score+"%.");}
+    return '<div class="log"><div><span class="tag">Pilihan '+(i+1)+'</span><b>'+esc(g.univ)+'</b> · '+esc(g.prodi)+'<br><small>'+cmp+(g.note?(cmp?" · ":"")+esc(g.note):"")+'</small>'+(g.score?'<div class="bar"><i class="'+(avg!==null&&avg>=g.score?"ok":"")+'" style="width:'+Math.min(100,Math.round((avg||0)/g.score*100))+'%"></i></div>':'')+'</div><div style="display:flex;gap:6px;flex-shrink:0">'+(i>0?'<button class="ghost" data-gup="'+g.id+'">Naik</button>':'')+'<button class="ghost" data-gdel="'+g.id+'" aria-label="Hapus target">Hapus</button></div></div>';
+  }).join(""):'<p class="empty">Belum ada target. Tulis kampus dan jurusan incaranmu di atas.</p>';
+}
+$("gAdd").onclick=function(){
+  var u=$("gUniv").value.trim(),p=$("gProdi").value.trim(),s=$("gScore").value;
+  if(!u||!p){$("gErr").textContent="Isi nama universitas dan jurusannya.";return;}
+  if(s!==""&&(+s<1||+s>100)){$("gErr").textContent="Target persen benar harus antara 1 dan 100.";return;}
+  if(S.goals.length>=5){$("gErr").textContent="Maksimal 5 target. Hapus salah satu dulu.";return;}
+  $("gErr").textContent="";
+  S.goals.push({id:Date.now(),univ:u,prodi:p,score:s===""?null:Math.round(+s),note:$("gNote").value.trim()});
+  save();$("gUniv").value="";$("gProdi").value="";$("gScore").value="";$("gNote").value="";renderGoals();
+};
+$("gList").onclick=function(e){
+  var a=e.target.getAttribute&&e.target.getAttribute("data-gup"),d=e.target.getAttribute&&e.target.getAttribute("data-gdel"),i,t;
+  if(a){i=S.goals.findIndex(function(g){return String(g.id)===a;});if(i>0){t=S.goals[i];S.goals[i]=S.goals[i-1];S.goals[i-1]=t;}}
+  else if(d){S.goals=S.goals.filter(function(g){return String(g.id)!==d;});}
+  else return;
+  save();renderGoals();
+};
+$("sAdd").onclick=function(){
+  var d=$("sDate").value,s=$("sScore").value,e=$("sErr");
+  e.style.color="";
+  if(!d){e.textContent="Pilih tanggal try out.";return;}
+  if(s===""||+s<0||+s>100){e.textContent="Isi persen benar antara 0 dan 100.";return;}
+  var n=$("sNote").value.trim();
+  S.logs.push({id:Date.now(),date:d,sub:$("sSub").value,min:0,score:Math.round(+s),note:n?"Try out: "+n:"Try out"});
+  save();$("sScore").value="";$("sNote").value="";render();
+  e.style.color="var(--ok)";e.textContent="Skor tersimpan. Grafik sudah diperbarui.";
+};
+var impArm=false;
+$("bImp").onclick=function(){
+  var m=$("bErr"),raw=$("bk").value.trim(),d=null,b=this;m.style.color="#C0392B";
+  if(!raw){m.textContent="Tempel teks cadangan di kotak dulu.";impArm=false;b.textContent="Impor";return;}
+  try{d=JSON.parse(raw);}catch(e){d=null;}
+  if(!d||!Array.isArray(d.logs)){m.textContent="Teks tidak valid. Pastikan yang ditempel adalah hasil Ekspor secara utuh.";impArm=false;b.textContent="Impor";return;}
+  if(!impArm){impArm=true;b.textContent="Yakin? Ganti semua data";m.textContent="Impor akan menimpa semua data di browser ini. Tekan sekali lagi untuk melanjutkan.";return;}
+  impArm=false;b.textContent="Impor";
+  S={logs:d.logs,target:d.target>0?d.target:10,exam:d.exam||"",plan:(d.plan&&typeof d.plan==="object")?d.plan:{},notes:Array.isArray(d.notes)?d.notes:[],errs:Array.isArray(d.errs)?d.errs:[],goals:Array.isArray(d.goals)?d.goals:[]};
+  save();$("target").value=S.target;$("exam").value=S.exam;buildPlan();render();renderNotes();renderErrs();
+  m.style.color="var(--ok)";m.textContent="Data berhasil dipulihkan.";
+};
+function renderTrend(){
+  var f=$("tSub").value,pts=S.logs.filter(function(l){return l.score!==null&&l.score!==undefined&&(f==="all"||l.sub===f);}).sort(function(a,b){return a.date===b.date?a.id-b.id:(a.date<b.date?-1:1);});
+  if(pts.length<1){$("trend").innerHTML='<p class="empty">Belum ada skor try out. Catat skor di formulir di atas, grafiknya langsung muncul.</p>';return;}
+  var W=600,H=220,L=36,R=12,T=12,B=26,n=pts.length,i,g="",xy=[];
+  [0,25,50,75,100].forEach(function(v){var y=T+(H-T-B)*(1-v/100);g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" style="stroke:var(--line)"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" style="fill:var(--soft)">'+v+'</text>';});
+  for(i=0;i<n;i++){xy.push([L+(W-L-R)*(n>1?i/(n-1):.5),T+(H-T-B)*(1-pts[i].score/100)]);}
+  var line=xy.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" ");
+  var dots=xy.map(function(p,j){return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="4" style="fill:var(--blue)"><title>'+fmtDate(pts[j].date)+' · '+pts[j].sub+': '+pts[j].score+'%</title></circle>';}).join("");
+  var first=pts[0].score,last=pts[n-1].score,df=last-first;
+  $("trend").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Grafik tren persen benar try out">'+g+'<polyline points="'+line+'" fill="none" stroke-width="2.5" style="stroke:var(--blue)"/>'+dots+'<text x="'+L+'" y="'+(H-6)+'" font-size="11" style="fill:var(--soft)">'+fmtDate(pts[0].date)+'</text><text x="'+(W-R)+'" y="'+(H-6)+'" text-anchor="end" font-size="11" style="fill:var(--soft)">'+fmtDate(pts[n-1].date)+'</text></svg><p class="empty">'+(n>1?n+' try out tercatat. Dari '+first+'% ke '+last+'% ('+(df>0?"naik "+df:df<0?"turun "+(-df):"tetap")+' poin).':'Baru 1 skor tercatat ('+first+'%). Tambah satu lagi untuk melihat tren.')+'</p>';
+}
+$("add").onclick=function(){
+  var m=parseInt($("fMin").value,10),sc=$("fScore").value,d=$("fDate").value;
+  if(!d){$("err").textContent="Pilih tanggal sesi.";return;}
+  if(!m||m<1){$("err").textContent="Isi lama belajar dalam menit, minimal 1.";return;}
+  if(sc!==""&&(+sc<0||+sc>100)){$("err").textContent="Persen benar harus antara 0 dan 100.";return;}
+  $("err").textContent="";
+  S.logs.push({id:Date.now(),date:d,sub:$("fSub").value,min:m,score:sc===""?null:Math.round(+sc),note:$("fNote").value.trim()});
+  save();$("fMin").value="";$("fScore").value="";$("fNote").value="";render();
+};
+$("hist").onclick=function(e){var id=e.target.getAttribute&&e.target.getAttribute("data-id");if(!id)return;S.logs=S.logs.filter(function(l){return String(l.id)!==id;});save();render();};
+$("target").onchange=function(){var v=parseInt(this.value,10);S.target=v>0?v:10;this.value=S.target;save();render();};
+$("exam").onchange=function(){S.exam=this.value;save();render();};
+
+load();
+$("fSub").innerHTML=SUBS.map(function(n){return "<option>"+n+"</option>";}).join("");
+$("tSub").innerHTML='<option value="all">Semua subtes</option>'+SUBS.map(function(n){return "<option>"+n+"</option>";}).join("");
+$("tSub").onchange=renderTrend;
+$("eSub").innerHTML=SUBS.map(function(n){return "<option>"+n+"</option>";}).join("");
+$("eCause").innerHTML=CAUSES.map(function(n){return "<option>"+n+"</option>";}).join("");
+$("eDate").value=iso(new Date());$("sDate").value=iso(new Date());
+$("sSub").innerHTML=SUBS.map(function(n){return "<option>"+n+"</option>";}).join("");
+$("tmSub").innerHTML=SUBS.map(function(n){return "<option>"+n+"</option>";}).join("");
+renderTimer();
+renderErrs();
+$("nSub").innerHTML=SUBS.map(function(n){return "<option>"+n+"</option>";}).join("");
+$("nFilter").innerHTML='<option value="all">Semua subtes</option>'+SUBS.map(function(n){return "<option>"+n+"</option>";}).join("");
+renderNotes();
+buildPlan();
+$("fDate").value=iso(new Date());$("target").value=S.target;$("exam").value=S.exam||"";
+render();
+(function(){
+  var T=[["Beranda","🏠",["Target kampus dan jurusan","7 hari terakhir","Progres per subtes"]],["Timer","⏱️",["Timer belajar","Jadwal belajar mingguan","Catat sesi belajar","Riwayat sesi"]],["Skor","📊",["Catat skor try out","Tren skor try out","Jurnal kesalahan try out"]],["Catatan","📝",["Catatan penting per materi","Cadangan data"]]];
+  var kids=Array.prototype.slice.call(document.querySelector(".wrap").children),last=0;
+  kids.forEach(function(el){
+    var h=el.tagName==="H2"?el:el.querySelector("h2"),tab=null;
+    if(el.classList.contains("top"))tab=-1;
+    else if(el.classList.contains("remind")||el.classList.contains("stats"))tab=0;
+    else if(h){var t=h.textContent.trim();T.forEach(function(x,i){if(x[2].indexOf(t)>-1)tab=i;});}
+    if(tab===null)tab=last;
+    if(tab>=0)last=tab;
+    el._tab=tab;
+  });
+  var nav=document.createElement("nav");nav.className="nav";nav.setAttribute("aria-label","Menu utama");
+  nav.innerHTML=T.map(function(x,i){return '<button class="ghost" data-i="'+i+'"><span aria-hidden="true">'+x[1]+'</span>'+x[0]+'</button>';}).join("");
+  document.body.appendChild(nav);
+  function show(i){
+    kids.forEach(function(el){el.classList.toggle("off",el._tab!==-1&&el._tab!==i);});
+    Array.prototype.forEach.call(nav.children,function(b,j){b.classList.toggle("on",j===i);});
+    window.scrollTo(0,0);
+  }
+  nav.onclick=function(e){var b=e.target.closest("button");if(b)show(+b.getAttribute("data-i"));};
+  show(0);
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
