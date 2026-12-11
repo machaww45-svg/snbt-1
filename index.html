@@ -433,4 +433,893 @@ button:active{transform:scale(.98)}
     <div class="glass card">
       <h2>Riwayat Sesi</h2>
       <div id="sessionHist"></div>
-    </di
+    </div>
+      </section>
+
+  <section class="tab-pane" id="tab-scores" hidden>
+    <div class="glass card">
+      <h2>Catat Skor Tryout</h2>
+      <div class="row">
+        <div><label for="trName">Nama Tryout</label><input id="trName" maxlength="60" placeholder="Contoh: Simakara 006"></div>
+        <div><label for="trDate">Tanggal</label><input type="date" id="trDate"></div>
+      </div>
+      <div class="row">
+        <div><label for="trScore">Skor Total (0–1000)</label><input type="number" id="trScore" min="0" max="1000" placeholder="680"></div>
+        <div><label for="trCorrect">Benar / Total Soal</label><input id="trCorrect" maxlength="20" placeholder="130/160"></div>
+      </div>
+      <div class="row">
+        <div><label for="s_PU">PU</label><input type="number" id="s_PU" min="0" max="1000" placeholder="650"></div>
+        <div><label for="s_PPU">PPU</label><input type="number" id="s_PPU" min="0" max="1000" placeholder="640"></div>
+        <div><label for="s_PBM">PBM</label><input type="number" id="s_PBM" min="0" max="1000" placeholder="660"></div>
+        <div><label for="s_LBI">LBI</label><input type="number" id="s_LBI" min="0" max="1000" placeholder="670"></div>
+      </div>
+      <div class="row">
+        <div><label for="s_LBE">LBE</label><input type="number" id="s_LBE" min="0" max="1000" placeholder="690"></div>
+        <div><label for="s_PK">PK</label><input type="number" id="s_PK" min="0" max="1000" placeholder="660"></div>
+        <div><label for="s_PM">PM</label><input type="number" id="s_PM" min="0" max="1000" placeholder="680"></div>
+      </div>
+      <p class="err" id="trErr"></p>
+      <button type="button" class="btn-main" id="trAdd">Simpan Tryout</button>
+    </div>
+
+    <div class="glass card">
+      <h2>Grafik Tren Skor</h2>
+      <div id="fullTrendChart"></div>
+      <div id="trList" style="margin-top:8px"></div>
+    </div>
+
+    <div class="glass card">
+      <h2>Jurnal Kesalahan Tryout</h2>
+      <div class="row">
+        <div><label for="errSub">Subtes</label><select id="errSub"></select></div>
+        <div><label for="errTopic">Materi</label><input id="errTopic" maxlength="60" placeholder="Contoh: Peluang"></div>
+        <div>
+          <label for="errCause">Penyebab</label>
+          <select id="errCause">
+            <option>Salah konsep</option>
+            <option>Salah hitung</option>
+            <option>Kehabisan waktu</option>
+            <option>Salah baca soal</option>
+            <option>Menebak</option>
+          </select>
+        </div>
+      </div>
+      <p class="err" id="errLogErr"></p>
+      <button type="button" class="btn-main" id="errLogAdd">Catat Kesalahan</button>
+      <div id="errLogList" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <section class="tab-pane" id="tab-flash" hidden>
+    <div class="glass card">
+      <h2>Buat Flashcard</h2>
+      <div class="row">
+        <div><label for="fcSub">Subtes</label><select id="fcSub"></select></div>
+        <div><label for="fcQ">Pertanyaan / Rumus</label><input id="fcQ" maxlength="140" placeholder="Contoh: Rumus titik puncak parabola"></div>
+      </div>
+      <label for="fcA">Jawaban / Penjelasan</label>
+      <textarea id="fcA" rows="2" maxlength="300" placeholder="x = -b / (2a)"></textarea>
+      <p class="err" id="fcErr"></p>
+      <button type="button" class="btn-main" id="fcAdd">Simpan Kartu</button>
+    </div>
+
+    <div id="flashDeck"></div>
+  </section>
+
+  <section class="tab-pane" id="tab-settings" hidden>
+    <div class="glass card">
+      <h2>Pengaturan Tampilan</h2>
+      <p class="muted" style="margin:0 0 8px">Pilih warna tema, mode gelap/terang, atau pasang foto dari galeri sebagai wallpaper.</p>
+      <label>Warna tema</label>
+      <div class="swatches" id="palSwatches">
+        <button type="button" class="swatch" data-pal="pink"><i style="background:#E0136B"></i>Pink Pastel</button>
+        <button type="button" class="swatch" data-pal="lavender"><i style="background:#6D28D9"></i>Ungu Lavender</button>
+        <button type="button" class="swatch" data-pal="mint"><i style="background:#0D9488"></i>Mint Segar</button>
+        <button type="button" class="swatch" data-pal="sky"><i style="background:#2563EB"></i>Biru Langit</button>
+      </div>
+      <div class="row">
+        <div>
+          <label for="themeSelect">Mode warna</label>
+          <select id="themeSelect">
+            <option value="auto">Ikuti sistem HP</option>
+            <option value="light">Terang</option>
+            <option value="dark">Gelap</option>
+          </select>
+        </div>
+        <div>
+          <label for="wpInput">Wallpaper foto (galeri)</label>
+          <input type="file" id="wpInput" accept="image/*">
+        </div>
+      </div>
+      <div class="btns">
+        <button type="button" class="btn-ghost" id="wpRemoveBtn" hidden>Hapus wallpaper</button>
+      </div>
+      <p class="err" id="wpMsg"></p>
+      <img id="wpThumb" class="wp-prev" alt="Pratinjau wallpaper" hidden>
+    </div>
+
+    <div class="glass card">
+      <h2>Cadangan Data (Ekspor / Impor)</h2>
+      <p class="muted" style="margin:0 0 8px">Simpan atau pulihkan data belajar kamu dalam format JSON.</p>
+      <textarea id="bkBox" rows="4" placeholder="Klik Ekspor untuk membuat teks cadangan, atau tempel teks lalu klik Impor"></textarea>
+      <p class="err" id="bkMsg"></p>
+      <div class="btns" style="margin-top:6px">
+        <button type="button" class="btn-main" id="bkExport">Ekspor</button>
+        <button type="button" class="btn-ghost" id="bkImport">Impor</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="modal-bg" id="goalModal" hidden>
+  <div class="glass modal-box">
+    <div class="card-head">
+      <h2>Atur Target Kampus &amp; Ujian</h2>
+      <button type="button" class="btn-ghost" id="closeGoalModal">✕</button>
+    </div>
+    <label for="inExam">Tanggal UTBK-SNBT</label>
+    <input type="date" id="inExam" style="margin-bottom:8px">
+    <label for="inUniv">Universitas</label>
+    <input id="inUniv" maxlength="80" placeholder="Contoh: Institut Teknologi Bandung (ITB)" style="margin-bottom:8px">
+    <label for="inProdi">Fakultas / Jurusan</label>
+    <input id="inProdi" maxlength="90" placeholder="Contoh: FTMD / Teknik Informatika" style="margin-bottom:8px">
+    <label for="inTargetScore">Target Skor UTBK</label>
+    <input type="number" id="inTargetScore" min="100" max="1000" placeholder="720" style="margin-bottom:10px">
+    <button type="button" class="btn-main btn-wide" id="saveGoalBtn">Simpan Target</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="shareModal" hidden>
+  <div class="glass modal-box">
+    <div class="card-head">
+      <h2>Unduh Progres Belajar</h2>
+      <button type="button" class="btn-ghost" id="closeShareModal">✕</button>
+    </div>
+    <label for="shareName">Nama panggilan</label>
+    <input id="shareName" maxlength="40" placeholder="Nama kamu" style="margin-bottom:8px">
+    <label>Tema kartu</label>
+    <div class="btns" id="shareStyleBtns" style="margin-bottom:8px">
+      <button type="button" class="btn-main" data-sstyle="default">Default</button>
+      <button type="button" class="btn-ghost" data-sstyle="ceramic">Ceramic</button>
+      <button type="button" class="btn-ghost" data-sstyle="dark-card">Gelap</button>
+    </div>
+    <div class="share-preview" id="sharePreviewBox"></div>
+    <button type="button" class="btn-main btn-wide" id="dlPngBtn">Unduh PNG</button>
+  </div>
+</div>
+
+<nav class="nav" aria-label="Navigasi utama">
+  <button type="button" class="on" data-tab="insights"><span>🏠</span>Insights</button>
+  <button type="button" data-tab="timer"><span>⏱</span>Timer</button>
+  <button type="button" data-tab="scores"><span>📊</span>Scores</button>
+  <button type="button" data-tab="flash"><span>🃏</span>Flash</button>
+  <button type="button" data-tab="settings"><span>⚙️</span>Atur</button>
+</nav>
+
+<script>
+(function(){
+  var SUBS=[
+    {code:"PU",name:"Penalaran Umum",color:"#FF4D94"},
+    {code:"PPU",name:"Pengetahuan & Pemahaman Umum",color:"#8B5CF6"},
+    {code:"PBM",name:"Pemahaman Bacaan & Menulis",color:"#3B82F6"},
+    {code:"LBI",name:"Literasi Bahasa Indonesia",color:"#10B981"},
+    {code:"LBE",name:"Literasi Bahasa Inggris",color:"#F59E0B"},
+    {code:"PK",name:"Pengetahuan Kuantitatif",color:"#EF4444"},
+    {code:"PM",name:"Penalaran Matematika",color:"#06B6D4"}
+  ];
+  var DAYS=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+  var DOW_MON=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  var MONTHS=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+  var KEY="snbt-tracker-v1";
+
+  var S={
+    logs:[],
+    tryouts:[],
+    tasks:[],
+    plan:{},
+    flashcards:[],
+    errs:[],
+    goals:[{id:1,univ:"Institut Teknologi Bandung (ITB)",prodi:"Sekolah Teknik Elektro dan Informatika (STEI)",target:720}],
+    exam:"2027-04-20",
+    userName:"Pejuang SNBT",
+    lastSaved:"",
+    timer:null,
+    ui:{palette:"pink",theme:"auto",wp:"",shareStyle:"default"}
+  };
+
+  var calCursor=new Date();
+  calCursor.setDate(1);
+  var rangeMode="all";
+  var showMoreGoals=false;
+  var flippedIds={};
+
+  function $(id){return document.getElementById(id);}
+  function esc(v){return String(v||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function pad2(n){return n<10?"0"+n:""+n;}
+  function iso(d){return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());}
+  function addDays(d,n){var c=new Date(d);c.setDate(c.getDate()+n);return c;}
+  function fmtIndoDate(d){return d.getDate()+" "+MONTHS[d.getMonth()].slice(0,3)+" "+d.getFullYear();}
+  function fmtSecLong(sec){
+    sec=Math.max(0,Math.floor(sec));
+    var h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;
+    return h+" jam "+m+" menit "+s+" detik";
+  }
+  function fmtClock(ms){
+    var s=Math.max(0,Math.floor(ms/1000));
+    return pad2(Math.floor(s/3600))+":"+pad2(Math.floor((s%3600)/60))+":"+pad2(s%60);
+  }
+  function fmtHMShort(sec){
+    var h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60);
+    return h+":"+pad2(m);
+  }
+
+  function load(){
+    try{
+      var raw=localStorage.getItem(KEY);
+      if(!raw)return;
+      var d=JSON.parse(raw);
+      if(!d||typeof d!=="object")return;
+      if(Array.isArray(d.logs))S.logs=d.logs;
+      if(Array.isArray(d.tryouts))S.tryouts=d.tryouts;
+      if(Array.isArray(d.tasks))S.tasks=d.tasks;
+      if(d.plan&&typeof d.plan==="object")S.plan=d.plan;
+      if(Array.isArray(d.flashcards))S.flashcards=d.flashcards;
+      if(Array.isArray(d.errs))S.errs=d.errs;
+      if(Array.isArray(d.goals)&&d.goals.length)S.goals=d.goals;
+      if(typeof d.exam==="string")S.exam=d.exam;
+      if(typeof d.userName==="string"&&d.userName.trim())S.userName=d.userName.trim();
+      if(typeof d.lastSaved==="string")S.lastSaved=d.lastSaved;
+      if(d.timer)S.timer=d.timer;
+      if(d.ui&&typeof d.ui==="object"){
+        S.ui.palette=d.ui.palette||"pink";
+        S.ui.theme=d.ui.theme||"auto";
+        S.ui.wp=d.ui.wp||"";
+        S.ui.shareStyle=d.ui.shareStyle||"default";
+      }
+    }catch(e){}
+  }
+
+  function save(){
+    var now=new Date();
+    S.lastSaved=pad2(now.getHours())+":"+pad2(now.getMinutes());
+    try{
+      localStorage.setItem(KEY,JSON.stringify(S));
+    }catch(e){
+      if(S.ui&&S.ui.wp){
+        S.ui.wp="";
+        applyTheme();
+        $("wpMsg").textContent="Foto terlalu besar untuk disimpan, wallpaper direset.";
+        try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e2){}
+      }
+    }
+    $("savedTxt").textContent="Tersimpan "+S.lastSaved;
+  }
+
+  function applyTheme(){
+    var root=document.documentElement;
+    root.setAttribute("data-palette",S.ui.palette||"pink");
+    if(S.ui.theme==="dark")root.setAttribute("data-theme","dark");
+    else if(S.ui.theme==="light")root.setAttribute("data-theme","light");
+    else root.removeAttribute("data-theme");
+
+    if(S.ui.wp){
+      root.style.setProperty("--wp",'url("'+S.ui.wp+'")');
+      $("wpThumb").src=S.ui.wp;$("wpThumb").hidden=false;$("wpRemoveBtn").hidden=false;
+    }else{
+      root.style.setProperty("--wp","none");
+      $("wpThumb").removeAttribute("src");$("wpThumb").hidden=true;$("wpRemoveBtn").hidden=true;
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("#palSwatches .swatch"),function(b){
+      b.classList.toggle("on",b.getAttribute("data-pal")===(S.ui.palette||"pink"));
+    });
+    $("themeSelect").value=S.ui.theme||"auto";
+    $("toggleModeBtn").textContent=(S.ui.theme==="dark"?"☀️ Mode":"🌙 Mode");
+  }
+
+  function populateSelects(){
+    var opts=SUBS.map(function(s){return '<option value="'+s.code+'">'+s.code+' · '+s.name+'</option>';}).join("");
+    ["swSub","mSub","fcSub","errSub"].forEach(function(id){$(id).innerHTML=opts;});
+  }
+
+  function getLogSec(l){
+    if(typeof l.sec==="number")return l.sec;
+    return (Number(l.min)||0)*60;
+  }
+
+  function getStreak(bySec){
+    var st=0,d=new Date();
+    if(!bySec[iso(d)])d=addDays(d,-1);
+    while(bySec[iso(d)]&&bySec[iso(d)]>0){st++;d=addDays(d,-1);}
+    return st;
+  }
+
+  function getProjection(){
+    if(!S.tryouts.length)return null;
+    var sorted=S.tryouts.slice().sort(function(a,b){return a.date<b.date?-1:1;});
+    var sum=0;
+    sorted.forEach(function(t){sum+=Number(t.score)||0;});
+    var avg=sum/sorted.length;
+    var last=Number(sorted[sorted.length-1].score)||0;
+    var prev=sorted.length>1?Number(sorted[sorted.length-2].score)||last:last;
+    return Math.min(1000,Math.max(0,Math.round(avg*0.55+last*0.35+(last-prev)*0.25)));
+  }
+
+  function renderDonut(containerId,mapBySub,totalSec){
+    var box=$(containerId);
+    if(!totalSec){
+      box.innerHTML='<p class="muted" style="margin:0">Belum ada durasi belajar tercatat pada periode ini.</p>';
+      return;
+    }
+    var rows=SUBS.map(function(s){return {sub:s,sec:mapBySub[s.code]||0};})
+      .filter(function(x){return x.sec>0;})
+      .sort(function(a,b){return b.sec-a.sec;});
+
+    var r=46,c=2*Math.PI*r,offset=0,circles="";
+    rows.forEach(function(x){
+      var frac=x.sec/totalSec;
+      var dash=frac*c;
+      circles+='<circle cx="64" cy="64" r="'+r+'" fill="none" stroke="'+x.sub.color+'" stroke-width="18" stroke-dasharray="'+dash.toFixed(2)+' '+c.toFixed(2)+'" stroke-dashoffset="'+(-offset).toFixed(2)+'"></circle>';
+      offset+=dash;
+    });
+
+    var leg=rows.map(function(x){
+      var pct=Math.round((x.sec/totalSec)*100);
+      return '<div class="leg-item"><span class="leg-left"><i class="leg-dot" style="background:'+x.sub.color+'"></i>'+x.sub.code+'</span><span class="muted">'+fmtHMShort(x.sec)+' · <b>'+pct+'%</b></span></div>';
+    }).join("");
+
+    box.innerHTML='<div class="donut-box"><svg viewBox="0 0 128 128" style="transform:rotate(-90deg);width:100%;height:100%">'+circles+'</svg></div><div class="donut-leg">'+leg+'</div>';
+  }
+
+  function renderCalendar(bySec){
+    var y=calCursor.getFullYear(),m=calCursor.getMonth();
+    $("calMonthLbl").textContent=MONTHS[m]+" "+y;
+    var first=new Date(y,m,1);
+    var startOffset=(first.getDay()+6)%7;
+    var gridStart=addDays(first,-startOffset);
+    var todayStr=iso(new Date());
+    var html=DOW_MON.map(function(d){return '<div class="cal-dow">'+d+'</div>';}).join("");
+
+    var monthSec=0;
+    for(var i=0;i<42;i++){
+      var cur=addDays(gridStart,i);
+      var key=iso(cur);
+      var sec=bySec[key]||0;
+      var inMonth=cur.getMonth()===m;
+      if(inMonth)monthSec+=sec;
+      var hrs=sec/3600;
+      var lv="";
+      if(hrs>=10)lv=" lv4";
+      else if(hrs>=7)lv=" lv3";
+      else if(hrs>=4)lv=" lv2";
+      else if(hrs>=2)lv=" lv1";
+      html+='<div class="cal-day'+(inMonth?"":" muted")+(key===todayStr?" today":"")+lv+'"><span>'+cur.getDate()+'</span>'+(sec>=60?'<small>'+fmtHMShort(sec)+'</small>':'')+'</div>';
+    }
+    $("calGrid").innerHTML=html;
+    $("calMonthTotal").textContent=MONTHS[m].slice(0,3)+": "+Math.floor(monthSec/3600)+"J "+Math.floor((monthSec%3600)/60)+"M";
+  }
+
+  function renderInsights(){
+    var now=new Date(),todayKey=iso(now);
+    $("todayLbl").textContent=fmtIndoDate(now);
+    $("savedTxt").textContent="Tersimpan "+(S.lastSaved||pad2(now.getHours())+":"+pad2(now.getMinutes()));
+
+    if(S.exam){
+      var diff=Math.ceil((new Date(S.exam+"T00:00:00")-new Date(todayKey+"T00:00:00"))/864e5);
+      $("cdVal").textContent=diff>=0?diff+" Hari":"Selesai";
+    }else{
+      $("cdVal").textContent="– Hari";
+    }
+
+    var bySec={},subByDay={};
+    S.logs.forEach(function(l){
+      var sec=getLogSec(l);
+      bySec[l.date]=(bySec[l.date]||0)+sec;
+      if(!subByDay[l.date])subByDay[l.date]={};
+      subByDay[l.date][l.sub]=(subByDay[l.date][l.sub]||0)+sec;
+    });
+    $("stVal").innerHTML="🔥 "+getStreak(bySec);
+
+    var mainGoal=S.goals[0]||{univ:"Belum diatur",prodi:"",target:700};
+    $("gUnivDisp").textContent=mainGoal.univ;
+    $("gProdiDisp").textContent=mainGoal.prodi||"Target UTBK-SNBT";
+    $("gTargetDisp").textContent=mainGoal.target||"–";
+    var proj=getProjection();
+    $("gProjDisp").textContent=proj!==null?proj:"–";
+    var pctGoal=mainGoal.target&&proj!==null?Math.min(100,Math.max(0,Math.round((proj/mainGoal.target)*100))):0;
+    $("gBar").style.width=pctGoal+"%";
+
+    var moreBox=$("moreGoalsBox");
+    if(showMoreGoals){
+      moreBox.hidden=false;
+      moreBox.innerHTML=S.goals.length>1?S.goals.slice(1).map(function(g,idx){
+        return '<div class="list-row"><div><span class="tag">Pilihan '+(idx+2)+'</span><b>'+esc(g.univ)+'</b><div class="muted">'+esc(g.prodi)+' · Target '+esc(g.target)+'</div></div></div>';
+      }).join(""): '<div class="muted">Tanggal UTBK: '+(S.exam||"Belum diatur")+'</div>';
+    }else{
+      moreBox.hidden=true;
+    }
+
+    var sortedTr=S.tryouts.slice().sort(function(a,b){return a.date<b.date?-1:1;});
+    if(sortedTr.length){
+      var lastTr=sortedTr[sortedTr.length-1];
+      var prevTr=sortedTr.length>1?sortedTr[sortedTr.length-2]:null;
+      var diffScore=prevTr?(Number(lastTr.score)-Number(prevTr.score)):0;
+      $("toLatestScore").innerHTML=Number(lastTr.score)+" <span>/ 1000</span>";
+      $("toDelta").textContent=prevTr?((diffScore>=0?"↑ +":"↓ ")+diffScore):"Perdana";
+      $("toMeta").textContent=(lastTr.name||"Tryout")+" · "+lastTr.date+(lastTr.correct?" · benar "+lastTr.correct:"");
+
+      var pts=sortedTr.slice(-6);
+      var w=460,h=88,padX=24,padY=18;
+      var coords=pts.map(function(p,i){
+        var x=padX+(pts.length>1?(i/(pts.length-1))*(w-padX*2):(w-padX*2)/2);
+        var y=padY+(1-Math.min(1000,Math.max(0,Number(p.score)||0))/1000)*(h-padY*2);
+        return {x:x,y:y,v:Number(p.score)||0,lbl:p.date.slice(5)};
+      });
+      var poly=coords.map(function(c){return c.x.toFixed(1)+","+c.y.toFixed(1);}).join(" ");
+      var svg='<svg viewBox="0 0 '+w+' '+h+'" style="width:100%;height:auto;display:block">'
+        +'<polyline fill="none" stroke="#FF7EB3" stroke-width="2.5" points="'+poly+'"/>'
+        +coords.map(function(c){
+          return '<circle cx="'+c.x.toFixed(1)+'" cy="'+c.y.toFixed(1)+'" r="4" fill="#fff" stroke="#FF4D94" stroke-width="2"/>'
+            +'<text x="'+c.x.toFixed(1)+'" y="'+(c.y-7).toFixed(1)+'" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">'+c.v+'</text>'
+            +'<text x="'+c.x.toFixed(1)+'" y="'+(h-2)+'" text-anchor="middle" fill="#C8BBE8" font-size="9.5">'+c.lbl+'</text>';
+        }).join("")+'</svg>';
+      $("toMiniChart").innerHTML=svg;
+
+      $("subDeltas").innerHTML=SUBS.map(function(s){
+        var curV=lastTr.subs&&lastTr.subs[s.code]!=null?Number(lastTr.subs[s.code]):null;
+        var preV=prevTr&&prevTr.subs&&prevTr.subs[s.code]!=null?Number(prevTr.subs[s.code]):null;
+        var d=(curV!=null&&preV!=null)?(curV-preV):null;
+        return '<div class="sub-pill"><b>'+s.code+'</b>'+(d!=null?'<span class="'+(d>=0?"up":"dn")+'">'+(d>=0?"↑":"↓")+Math.abs(d)+'</span>':'<span class="muted">'+(curV!=null?curV:"–")+'</span>')+'</div>';
+      }).join("");
+    }else{
+      $("toLatestScore").innerHTML="– <span>/ 1000</span>";
+      $("toDelta").textContent="–";
+      $("toMeta").textContent="Belum ada tryout. Tambah di tab Scores.";
+      $("toMiniChart").innerHTML="";
+      $("subDeltas").innerHTML="";
+    }
+
+    var todayTasks=S.tasks.filter(function(t){return t.date===todayKey;});
+    var doneCount=todayTasks.filter(function(t){return t.done;}).length;
+    $("taskProgLbl").textContent=doneCount+" dari "+todayTasks.length+" selesai";
+    $("taskBar").style.width=(todayTasks.length?Math.round((doneCount/todayTasks.length)*100):0)+"%";
+    $("todayTasks").innerHTML=todayTasks.length?todayTasks.map(function(t){
+      return '<label style="display:flex;align-items:center;gap:8px;padding:5px 0;color:var(--ink);cursor:pointer"><input type="checkbox" data-tid="'+t.id+'" '+(t.done?"checked":"")+' style="width:auto"><span style="'+(t.done?"text-decoration:line-through;opacity:.65":"")+'">'+esc(t.title)+'</span></label>';
+    }).join(""): '<p class="muted" style="margin:0">Belum ada checklist hari ini. Klik Atur di Schedule untuk menambah.</p>';
+
+    renderCalendar(bySec);
+
+    var todaySec=bySec[todayKey]||0;
+    $("todayClock").textContent=fmtSecLong(todaySec);
+    renderDonut("todayDonut",subByDay[todayKey]||{},todaySec);
+
+    var rangeSec=0,rangeSub={};
+    var cutoff=null;
+    if(rangeMode==="week")cutoff=iso(addDays(now,-6));
+    else if(rangeMode==="month")cutoff=todayKey.slice(0,7)+"-01";
+    S.logs.forEach(function(l){
+      if(cutoff&&l.date<cutoff)return;
+      var sec=getLogSec(l);
+      rangeSec+=sec;
+      rangeSub[l.sub]=(rangeSub[l.sub]||0)+sec;
+    });
+    $("rangeClock").textContent=fmtSecLong(rangeSec);
+    renderDonut("rangeDonut",rangeSub,rangeSec);
+  }
+
+  function getTimerMs(){
+    if(!S.timer)return 0;
+    return (Number(S.timer.acc)||0)+(S.timer.start?(Date.now()-S.timer.start):0);
+  }
+
+  function renderTimerTab(){
+    var run=!!(S.timer&&S.timer.start);
+    $("swClock").textContent=fmtClock(getTimerMs());
+    $("swStart").hidden=!!S.timer;
+    $("swPause").hidden=!S.timer;
+    $("swSave").hidden=!S.timer;
+    $("swDrop").hidden=!S.timer;
+    $("swPause").textContent=run?"Jeda":"Lanjut";
+    if(S.timer){$("swSub").value=S.timer.sub;$("swSub").disabled=true;}
+    else{$("swSub").disabled=false;}
+
+    var todayDow=new Date().getDay();
+    var order=[1,2,3,4,5,6,0];
+    $("planList").innerHTML=order.map(function(d){
+      var p=S.plan[d]||{sub:"PU",time:"19:00"};
+      return '<div class="list-row" style="align-items:center">'
+        +'<strong style="min-width:64px;'+(d===todayDow?"color:var(--accent)":"")+'">'+DAYS[d]+'</strong>'
+        +'<select data-pday="'+d+'" data-pf="sub" style="flex:1">'+SUBS.map(function(s){return '<option value="'+s.code+'"'+(p.sub===s.code?" selected":"")+'>'+s.code+'</option>';}).join("")+'</select>'
+        +'<input type="time" data-pday="'+d+'" data-pf="time" value="'+esc(p.time||"19:00")+'" style="width:auto">'
+        +'</div>';
+    }).join("");
+
+    var hist=S.logs.slice().sort(function(a,b){return a.date===b.date?b.id-a.id:(a.date<b.date?1:-1);}).slice(0,25);
+    $("sessionHist").innerHTML=hist.length?hist.map(function(l){
+      var m=Math.max(1,Math.round(getLogSec(l)/60));
+      return '<div class="list-row"><div><span class="tag">'+l.sub+'</span><b>'+m+' mnt</b> <span class="muted">· '+esc(l.date)+'</span>'+(l.note?'<div class="muted">'+esc(l.note)+'</div>':'')+'</div><button type="button" class="btn-ghost" data-dellog="'+l.id+'">Hapus</button></div>';
+    }).join(""): '<p class="muted" style="margin:0">Belum ada sesi belajar tercatat.</p>';
+  }
+
+  function renderScoresTab(){
+    var sorted=S.tryouts.slice().sort(function(a,b){return a.date<b.date?-1:1;});
+    if(sorted.length){
+      var w=460,h=120,px=26,py=20;
+      var coords=sorted.map(function(p,i){
+        var x=px+(sorted.length>1?(i/(sorted.length-1))*(w-px*2):(w-px*2)/2);
+        var y=py+(1-Math.min(1000,Math.max(0,Number(p.score)||0))/1000)*(h-py*2);
+        return {x:x,y:y,v:Number(p.score)||0,name:p.name||"TO"};
+      });
+      var poly=coords.map(function(c){return c.x.toFixed(1)+","+c.y.toFixed(1);}).join(" ");
+      $("fullTrendChart").innerHTML='<svg viewBox="0 0 '+w+' '+h+'" style="width:100%;height:auto;display:block">'
+        +'<polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="'+poly+'"/>'
+        +coords.map(function(c){
+          return '<circle cx="'+c.x.toFixed(1)+'" cy="'+c.y.toFixed(1)+'" r="4" fill="var(--accent)"/>'
+            +'<text x="'+c.x.toFixed(1)+'" y="'+(c.y-7).toFixed(1)+'" text-anchor="middle" fill="currentColor" font-size="10" font-weight="700">'+c.v+'</text>';
+        }).join("")+'</svg>';
+    }else{
+      $("fullTrendChart").innerHTML='<p class="muted">Tambahkan skor tryout untuk melihat grafik tren.</p>';
+    }
+
+    $("trList").innerHTML=sorted.slice().reverse().map(function(t){
+      return '<div class="list-row"><div><span class="tag">'+Number(t.score)+'</span><b>'+esc(t.name||"Tryout")+'</b> <span class="muted">· '+esc(t.date)+'</span></div><button type="button" class="btn-ghost" data-deltr="'+t.id+'">Hapus</button></div>';
+    }).join("");
+
+    $("errLogList").innerHTML=S.errs.length?S.errs.slice().reverse().map(function(e){
+      return '<div class="list-row"><div><span class="tag">'+esc(e.sub)+'</span><b>'+esc(e.topic)+'</b> <span class="muted">· '+esc(e.cause)+'</span></div><button type="button" class="btn-ghost" data-delerr="'+e.id+'">Hapus</button></div>';
+    }).join(""): '<p class="muted" style="margin:0">Belum ada catatan kesalahan tryout.</p>';
+  }
+
+  function renderFlashTab(){
+    var deck=$("flashDeck");
+    if(!S.flashcards.length){
+      deck.innerHTML='<div class="glass card"><p class="muted" style="margin:0">Belum ada flashcard. Buat kartu rumus atau konsep di atas.</p></div>';
+      return;
+    }
+    deck.innerHTML=S.flashcards.map(function(c){
+      var open=!!flippedIds[c.id];
+      return '<div class="glass card flash-card" data-flip="'+c.id+'"><div><span class="tag">'+esc(c.sub)+'</span><span class="muted">Klik kartu untuk '+(open?"sembunyikan":"lihat")+' jawaban</span><div class="flash-q">'+esc(c.q)+'</div>'+(open?'<div class="flash-a">'+esc(c.a)+'</div>':'')+'</div><div style="margin-top:8px;text-align:right"><button type="button" class="btn-ghost" data-delfc="'+c.id+'">Hapus</button></div></div>';
+    }).join("");
+  }
+
+  function renderSharePreview(){
+    var name=($("shareName").value||S.userName||"Pejuang SNBT").trim();
+    var style=S.ui.shareStyle||"default";
+    var box=$("sharePreviewBox");
+    box.className="share-preview "+(style==="dark-card"?"dark-card":style==="ceramic"?"ceramic":"");
+    var todayKey=iso(new Date());
+    var secToday=0;
+    S.logs.forEach(function(l){if(l.date===todayKey)secToday+=getLogSec(l);});
+    var mainGoal=S.goals[0]||{univ:"Target Kampus",target:700};
+    box.innerHTML='<div style="display:flex;justify-content:space-between;font-size:11px;opacity:.8"><span>PROGRES BELAJAR HARI INI</span><span>'+fmtIndoDate(new Date())+'</span></div>'
+      +'<div style="font-family:\'Space Grotesk\',sans-serif;font-size:18px;font-weight:800;margin:4px 0">'+esc(name)+'</div>'
+      +'<div style="font-size:12px;opacity:.85">Durasi hari ini: <b>'+fmtSecLong(secToday)+'</b></div>'
+      +'<div style="font-size:12px;opacity:.85;margin-top:2px">Target: <b>'+esc(mainGoal.univ)+'</b> ('+esc(mainGoal.target)+')</div>';
+  }
+
+  function renderAll(){
+    renderInsights();
+    renderTimerTab();
+    renderScoresTab();
+    renderFlashTab();
+  }
+
+  // Navigasi 5 tab
+  document.querySelector(".nav").addEventListener("click",function(e){
+    var btn=e.target.closest("button[data-tab]");
+    if(!btn)return;
+    var target=btn.getAttribute("data-tab");
+    Array.prototype.forEach.call(document.querySelectorAll(".nav button"),function(b){
+      b.classList.toggle("on",b.getAttribute("data-tab")===target);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".tab-pane"),function(p){
+      p.hidden=(p.id!=="tab-"+target);
+    });
+    window.scrollTo(0,0);
+  });
+
+  $("goScoresBtn").onclick=function(){document.querySelector('.nav button[data-tab="scores"]').click();};
+  $("goScheduleBtn").onclick=function(){document.querySelector('.nav button[data-tab="timer"]').click();};
+
+  // Modal Target Kampus & Ujian
+  $("editGoalBtn").onclick=function(){
+    var g=S.goals[0]||{univ:"",prodi:"",target:700};
+    $("inExam").value=S.exam||"";
+    $("inUniv").value=g.univ||"";
+    $("inProdi").value=g.prodi||"";
+    $("inTargetScore").value=g.target||"";
+    $("goalModal").hidden=false;
+  };
+  $("closeGoalModal").onclick=function(){$("goalModal").hidden=true;};
+  $("saveGoalBtn").onclick=function(){
+    S.exam=$("inExam").value||"";
+    var u=$("inUniv").value.trim()||"Target Kampus";
+    var p=$("inProdi").value.trim()||"";
+    var t=parseInt($("inTargetScore").value,10)||700;
+    if(!S.goals.length)S.goals.push({id:Date.now(),univ:u,prodi:p,target:t});
+    else{S.goals[0].univ=u;S.goals[0].prodi=p;S.goals[0].target=t;}
+    save();$("goalModal").hidden=true;renderInsights();
+  };
+  $("toggleMoreGoalsBtn").onclick=function(){
+    showMoreGoals=!showMoreGoals;
+    $("toggleMoreGoalsBtn").textContent=showMoreGoals?"Sembunyikan ⌃":"Selengkapnya ⌄";
+    renderInsights();
+  };
+
+  // Checklist hari ini
+  $("todayTasks").addEventListener("change",function(e){
+    var tid=e.target.getAttribute("data-tid");
+    if(!tid)return;
+    var item=S.tasks.find(function(x){return String(x.id)===tid;});
+    if(item){item.done=e.target.checked;save();renderInsights();}
+  });
+  $("addTaskBtn").onclick=function(){
+    var title=$("newTaskInp").value.trim();
+    if(!title)return;
+    S.tasks.push({id:Date.now(),date:iso(new Date()),title:title,done:false});
+    $("newTaskInp").value="";
+    save();renderInsights();
+  };
+
+  // Kalender bulan
+  $("prevMonthBtn").onclick=function(){calCursor.setMonth(calCursor.getMonth()-1);renderInsights();};
+  $("nextMonthBtn").onclick=function(){calCursor.setMonth(calCursor.getMonth()+1);renderInsights();};
+
+  // Toggle rentang waktu keseluruhan
+  $("rangeTabs").addEventListener("click",function(e){
+    var b=e.target.closest("button[data-range]");
+    if(!b)return;
+    rangeMode=b.getAttribute("data-range");
+    Array.prototype.forEach.call($("rangeTabs").querySelectorAll("button"),function(x){x.classList.toggle("on",x===b);});
+    renderInsights();
+  });
+
+  // Timer stopwatch
+  $("swStart").onclick=function(){
+    S.timer={sub:$("swSub").value,date:iso(new Date()),acc:0,start:Date.now()};
+    $("swMsg").textContent="";
+    save();renderTimerTab();
+  };
+  $("swPause").onclick=function(){
+    if(!S.timer)return;
+    if(S.timer.start){S.timer.acc+=Date.now()-S.timer.start;S.timer.start=null;}
+    else{S.timer.start=Date.now();}
+    save();renderTimerTab();
+  };
+  $("swSave").onclick=function(){
+    if(!S.timer)return;
+    var sec=Math.floor(getTimerMs()/1000);
+    var sub=S.timer.sub,dt=S.timer.date||iso(new Date()),note=$("swNote").value.trim();
+    S.timer=null;$("swNote").value="";
+    if(sec<10){$("swMsg").textContent="Durasi terlalu singkat untuk disimpan.";}
+    else{
+      S.logs.push({id:Date.now(),date:dt,sub:sub,sec:sec,min:Math.max(1,Math.round(sec/60)),note:note});
+      $("swMsg").style.color="var(--ok)";$("swMsg").textContent="Sesi tersimpan.";
+    }
+    save();renderAll();
+  };
+  $("swDrop").onclick=function(){
+    S.timer=null;$("swNote").value="";$("swMsg").textContent="Sesi dibuang.";
+    save();renderTimerTab();
+  };
+  setInterval(function(){
+    if(S.timer&&S.timer.start)$("swClock").textContent=fmtClock(getTimerMs());
+  },1000);
+
+  // Sesi manual & jadwal
+  $("mAdd").onclick=function(){
+    var dt=$("mDate").value,m=parseInt($("mMin").value,10);
+    if(!dt||!m||m<1){$("mErr").textContent="Isi tanggal dan durasi menit (minimal 1).";return;}
+    $("mErr").textContent="";
+    S.logs.push({id:Date.now(),date:dt,sub:$("mSub").value,sec:m*60,min:m,note:$("mNote").value.trim()});
+    $("mMin").value="";$("mNote").value="";
+    save();renderAll();
+  };
+  $("planList").addEventListener("change",function(e){
+    var d=e.target.getAttribute("data-pday"),f=e.target.getAttribute("data-pf");
+    if(d===null||!f)return;
+    if(!S.plan[d])S.plan[d]={};
+    S.plan[d][f]=e.target.value;
+    save();
+  });
+  $("sessionHist").addEventListener("click",function(e){
+    var id=e.target.getAttribute("data-dellog");
+    if(!id)return;
+    S.logs=S.logs.filter(function(l){return String(l.id)!==id;});
+    save();renderAll();
+  });
+
+  // Tryout & jurnal kesalahan
+  $("trAdd").onclick=function(){
+    var dt=$("trDate").value,sc=parseInt($("trScore").value,10);
+    if(!dt||isNaN(sc)||sc<0||sc>1000){$("trErr").textContent="Isi tanggal dan skor tryout (0–1000).";return;}
+    $("trErr").textContent="";
+    var subScores={};
+    SUBS.forEach(function(s){
+      var v=parseInt($("s_"+s.code).value,10);
+      if(!isNaN(v))subScores[s.code]=v;
+    });
+    S.tryouts.push({
+      id:Date.now(),
+      name:$("trName").value.trim()||"Tryout",
+      date:dt,
+      score:sc,
+      correct:$("trCorrect").value.trim(),
+      subs:subScores
+    });
+    $("trName").value="";$("trScore").value="";$("trCorrect").value="";
+    SUBS.forEach(function(s){$("s_"+s.code).value="";});
+    save();renderAll();
+  };
+  $("trList").addEventListener("click",function(e){
+    var id=e.target.getAttribute("data-deltr");
+    if(!id)return;
+    S.tryouts=S.tryouts.filter(function(t){return String(t.id)!==id;});
+    save();renderAll();
+  });
+  $("errLogAdd").onclick=function(){
+    var topic=$("errTopic").value.trim();
+    if(!topic){$("errLogErr").textContent="Isi nama materi yang salah.";return;}
+    $("errLogErr").textContent="";
+    S.errs.push({id:Date.now(),sub:$("errSub").value,topic:topic,cause:$("errCause").value});
+    $("errTopic").value="";
+    save();renderScoresTab();
+  };
+  $("errLogList").addEventListener("click",function(e){
+    var id=e.target.getAttribute("data-delerr");
+    if(!id)return;
+    S.errs=S.errs.filter(function(x){return String(x.id)!==id;});
+    save();renderScoresTab();
+  });
+
+  // Flashcard
+  $("fcAdd").onclick=function(){
+    var q=$("fcQ").value.trim(),a=$("fcA").value.trim();
+    if(!q||!a){$("fcErr").textContent="Isi pertanyaan/rumus dan jawabannya.";return;}
+    $("fcErr").textContent="";
+    S.flashcards.push({id:Date.now(),sub:$("fcSub").value,q:q,a:a});
+    $("fcQ").value="";$("fcA").value="";
+    save();renderFlashTab();
+  };
+  $("flashDeck").addEventListener("click",function(e){
+    var del=e.target.getAttribute("data-delfc");
+    if(del){
+      S.flashcards=S.flashcards.filter(function(c){return String(c.id)!==del;});
+      save();renderFlashTab();return;
+    }
+    var card=e.target.closest(".flash-card");
+    if(card){
+      var fid=card.getAttribute("data-flip");
+      flippedIds[fid]=!flippedIds[fid];
+      renderFlashTab();
+    }
+  });
+
+  // Pengaturan warna & wallpaper foto
+  function setThemeMode(m){
+    S.ui.theme=m;save();applyTheme();renderInsights();
+  }
+  $("toggleModeBtn").onclick=function(){
+    var isDark=document.documentElement.getAttribute("data-theme")==="dark"
+      ||(S.ui.theme==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches);
+    setThemeMode(isDark?"light":"dark");
+  };
+  $("themeSelect").onchange=function(){setThemeMode(this.value);};
+  $("openThemeBtn").onclick=function(){document.querySelector('.nav button[data-tab="settings"]').click();};
+  $("palSwatches").addEventListener("click",function(e){
+    var b=e.target.closest("button[data-pal]");
+    if(!b)return;
+    S.ui.palette=b.getAttribute("data-pal");
+    save();applyTheme();
+  });
+  $("wpInput").onchange=function(){
+    var f=this.files&&this.files[0];
+    $("wpMsg").textContent="";
+    if(!f)return;
+    var url=URL.createObjectURL(f),img=new Image();
+    img.onload=function(){
+      var maxW=1080,sc=img.width>maxW?maxW/img.width:1;
+      var cv=document.createElement("canvas");
+      cv.width=Math.max(1,Math.round(img.width*sc));
+      cv.height=Math.max(1,Math.round(img.height*sc));
+      cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+      URL.revokeObjectURL(url);
+      S.ui.wp=cv.toDataURL("image/jpeg",0.75);
+      save();applyTheme();
+      $("wpMsg").style.color="var(--ok)";
+      $("wpMsg").textContent="Wallpaper foto terpasang.";
+    };
+    img.onerror=function(){
+      URL.revokeObjectURL(url);
+      $("wpMsg").textContent="Gagal memuat foto.";
+    };
+    img.src=url;
+  };
+  $("wpRemoveBtn").onclick=function(){
+    S.ui.wp="";$("wpInput").value="";$("wpMsg").textContent="";
+    save();applyTheme();
+  };
+
+  // Ekspor / Impor JSON
+  $("bkExport").onclick=function(){
+    $("bkBox").value=JSON.stringify(S);
+    $("bkBox").select();
+    $("bkMsg").style.color="var(--ok)";
+    $("bkMsg").textContent="Teks cadangan siap disalin.";
+  };
+  $("bkImport").onclick=function(){
+    try{
+      var d=JSON.parse($("bkBox").value);
+      if(!d||!Array.isArray(d.logs))throw 0;
+      S=Object.assign({},S,d);
+      save();applyTheme();renderAll();
+      $("bkMsg").style.color="var(--ok)";
+      $("bkMsg").textContent="Data berhasil diimpor.";
+    }catch(e){
+      $("bkMsg").style.color="#DC2626";
+      $("bkMsg").textContent="Format JSON tidak valid.";
+    }
+  };
+
+  // Modal unduh PNG
+  $("openShareBtn").onclick=function(){
+    $("shareName").value=S.userName||"";
+    renderSharePreview();
+    $("shareModal").hidden=false;
+  };
+  $("closeShareModal").onclick=function(){$("shareModal").hidden=true;};
+  $("shareName").oninput=function(){
+    S.userName=this.value.trim()||"Pejuang SNBT";
+    renderSharePreview();
+  };
+  $("shareStyleBtns").addEventListener("click",function(e){
+    var b=e.target.closest("button[data-sstyle]");
+    if(!b)return;
+    S.ui.shareStyle=b.getAttribute("data-sstyle");
+    Array.prototype.forEach.call($("shareStyleBtns").querySelectorAll("button"),function(x){
+      x.className=(x===b?"btn-main":"btn-ghost");
+    });
+    save();renderSharePreview();
+  });
+  $("dlPngBtn").onclick=function(){
+    var cv=document.createElement("canvas");
+    cv.width=720;cv.height=420;
+    var ctx=cv.getContext("2d");
+    var st=S.ui.shareStyle||"default";
+    ctx.fillStyle=st==="dark-card"?"#1D1238":st==="ceramic"?"#E2E8F0":"#FCE7F3";
+    ctx.fillRect(0,0,720,420);
+    ctx.fillStyle=st==="dark-card"?"#F4EEFF":"#231444";
+    ctx.font="bold 28px sans-serif";
+    ctx.fillText(S.userName||"Pejuang SNBT",36,68);
+    var todayKey=iso(new Date()),secToday=0;
+    S.logs.forEach(function(l){if(l.date===todayKey)secToday+=getLogSec(l);});
+    ctx.font="bold 42px sans-serif";
+    ctx.fillStyle="#E0136B";
+    ctx.fillText(fmtSecLong(secToday),36,155);
+    var g=S.goals[0]||{univ:"Target Kampus",target:700};
+    ctx.font="20px sans-serif";
+    ctx.fillStyle=st==="dark-card"?"#D8C8FF":"#475569";
+    ctx.fillText("Kampus: "+g.univ+" · Target: "+g.target,36,225);
+    ctx.fillText("Tanggal: "+fmtIndoDate(new Date()),36,265);
+    var a=document.createElement("a");
+    a.download="progres-snbt-"+todayKey+".png";
+    a.href=cv.toDataURL("image/png");
+    a.click();
+  };
+
+  load();
+  populateSelects();
+  applyTheme();
+  $("mDate").value=iso(new Date());
+  $("trDate").value=iso(new Date());
+  renderAll();
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
